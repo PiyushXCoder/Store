@@ -1,0 +1,31 @@
+<h1>Products#show</h1>
+
+<div>
+<table border="1">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Name</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td><%= @product.id %></td>
+      <td><%= @product.name %></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div style="display: flex;">
+  <%= link_to edit_product_path(@product) do %>
+    <button>Edit</button>
+  <% end %>
+<%= button_to "Delete", @product, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+</div>
+
+<div>
+<%= link_to "Back", products_path %>
+</div>
+
