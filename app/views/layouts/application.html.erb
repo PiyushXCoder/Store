@@ -24,6 +24,13 @@
   </head>
 
   <body>
+    <nav style="display: flex; gap: 10px;">
+    <%= link_to "Home", root_path %>
+    <%= button_to "Logout", session_path, method: :delete if authenticated? %>
+    </nav>
+
+    <main>
     <%= yield %>
+    </main>
   </body>
 </html>
